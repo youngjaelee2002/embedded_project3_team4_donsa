@@ -1,0 +1,19 @@
+﻿camdirect - FIFO 없는 OV7670 (2026-12-14)
+==========================================
+새 PL(fw\donsa_direct.bit) + 카메라 전용 펌웨어(fw\camdirect.elf). 320x240 흑백, 1초에 1장, 921600 Bd.
+기존 donsa.bit / donsa_v4 / camtest 는 그대로.
+
+배선 (FIFO 없는 모듈 18핀 -> Zybo)
+  3.3V -> JD 6        GND  -> JD 5 (+ JC 5 추천)
+  SCL  -> JD 9        SDA  -> JD 10   (4.7k 풀업 to 3.3V 권장)
+  VS   -> JD 1        XLK  -> JD 2  (Zybo가 25 MHz 공급)
+  HS   -> JD 3        PLK  -> JD 4
+  D0 JC1  D1 JC2  D2 JC3  D3 JC4  D4 JC7  D5 JC8  D6 JC9  D7 JC10
+  RET  -> 3.3V (JD 12)      PWDN -> GND (JD 11)
+  JD 7, JD 8 은 비움
+
+1) build_pl_direct.cmd   (20~30분) -> fw\donsa_direct.bit, 끝에 address map: SAME 확인
+2) build_camdirect.cmd   (몇 분)   -> fw\camdirect.elf
+3) Zybo 전원 껐다 켜기 -> run_camdirect.cmd
+4) 뷰어 checks 가 모두 초록: lines 240 / line bytes 640..640 / PL flags none / same < 95 % / drops 0
+   X 컬러바, I 다시 초기화, F 속도(CLKRC 0x07 -> 0x0F -> 0x03), S 저장

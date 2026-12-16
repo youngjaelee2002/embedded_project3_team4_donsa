@@ -1,0 +1,13 @@
+# Vivado / Vitis generated
+vitis_ws/
+hw_out_*/
+.Xil/
+*.jou
+*.log
+*.str
+# Python
+__pycache__/
+*.pyc
+# backups and captures
+*.before_*
+*.y
